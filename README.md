@@ -177,8 +177,11 @@ Depois de logado:
 * [Integrar com Slack](./docs/slack.md)
 * [Integrar com Telegram](./docs/telegram.md)
 * [Monitorar containers Docker](./docs/monitor-docker.md)
-* Criar dashboards personalizados
-* [Simplificar ainda mais esse compose](./zabbix-docker/docker-compose.yml)
 * Ensinar a monitorar o próprio Docker
+* [Simplificar ainda mais esse compose](./zabbix-docker/docker-compose.yml)
+* [Criar dashboards personalizados](./docs/dashboards.md)
+* [Criar templates](./docs/templates.md)
 * Explicar alertas e triggers com exemplos reais
-* Usar em produção
+* [Usar em produção](./docs/prod.md)
+* [Nomeclatura Servidor/Instância](./docs/nome-servidor.md)
+* [AWS](./docs/aws.md)
