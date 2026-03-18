@@ -1,6 +1,6 @@
 # Makefile - Menu para Docker Compose
 
-COMPOSE=docker compose
+COMPOSE=docker compose -f zabbix-docker/docker-compose.yml
 
 .PHONY: menu up down restart build logs ps clean
 
@@ -45,7 +45,7 @@ build:
 	$(COMPOSE) build
 
 logs:
-	$(COMPOSE) -f
+	$(COMPOSE) logs -f
 
 ps:
 	$(COMPOSE) ps

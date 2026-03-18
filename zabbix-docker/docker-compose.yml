@@ -3,13 +3,18 @@ services:
     image: mysql:8.0
     container_name: zabbix-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
-      MYSQL_PASSWORD: zabbix
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - mysql_data:/var/lib/mysql
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   zabbix-server:
     image: zabbix/zabbix-server-mysql:alpine-latest
@@ -18,9 +23,10 @@ services:
       DB_SERVER_HOST: mysql
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
-      MYSQL_PASSWORD: zabbix
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     ports:
       - "10051:10051"
     restart: unless-stopped
@@ -32,16 +38,18 @@ services:
       DB_SERVER_HOST: mysql
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
-      MYSQL_PASSWORD: zabbix
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       ZBX_SERVER_HOST: zabbix-server
       PHP_TZ: America/Sao_Paulo
     depends_on:
-      - mysql
-      - zabbix-server
+      mysql:
+        condition: service_healthy
+      zabbix-server:
+        condition: service_started
     ports:
       - "8080:8080"
     restart: unless-stopped
-  
+
   zabbix-agent:
     image: zabbix/zabbix-agent:alpine-latest
     container_name: zabbix-agent
@@ -49,8 +57,19 @@ services:
       ZBX_HOSTNAME: container-agent
       ZBX_SERVER_HOST: zabbix-server
     depends_on:
-      - zabbix-server
+      zabbix-server:
+        condition: service_started
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: zabbix-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
     restart: unless-stopped
 
 volumes:
   mysql_data:
+  grafana_data:

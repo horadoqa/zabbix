@@ -1,0 +1,10 @@
+# .github/workflows/validate.yml
+name: Validate Docker Compose
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose
+        run: docker compose -f zabbix-docker/docker-compose.yml config
