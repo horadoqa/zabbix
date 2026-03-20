@@ -35,7 +35,7 @@ up:
 	$(COMPOSE) up -d
 
 down:
-	$(COMPOSE) down
+	$(COMPOSE) down -v
 
 restart:
 	$(COMPOSE) down

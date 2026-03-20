@@ -1,12 +1,4 @@
-# 🖥️ Instalando o Zabbix Agent na sua máquina (host local)
-
-## 🔹 O que o Agent faz?
-
-O **Zabbix Agent** coleta métricas da máquina (CPU, memória, disco, processos…) e envia para o **Zabbix Server**.
-
----
-
-## 1️⃣ Instalar o Zabbix Agent
+# 1️⃣ Instalar o Zabbix Agent
 
 ### Ubuntu / Debian
 

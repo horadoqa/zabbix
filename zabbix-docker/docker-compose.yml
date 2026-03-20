@@ -7,6 +7,8 @@ services:
       MYSQL_DATABASE: zabbix
       MYSQL_USER: zabbix
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    # Necessário para o Zabbix criar triggers com binary logging ativo
+    command: --log_bin_trust_function_creators=1
     volumes:
       - mysql_data:/var/lib/mysql
     restart: unless-stopped
@@ -30,6 +32,8 @@ services:
     ports:
       - "10051:10051"
     restart: unless-stopped
+    # REMOVIDO: healthcheck com "nc" que não existe na imagem Alpine
+    # O restart: unless-stopped garante que ele tente novamente caso falhe
 
   zabbix-web:
     image: zabbix/zabbix-web-nginx-mysql:alpine-latest
@@ -45,10 +49,16 @@ services:
       mysql:
         condition: service_healthy
       zabbix-server:
-        condition: service_started
+        condition: service_started  # service_healthy removido pois server não tem healthcheck
     ports:
       - "8080:8080"
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
 
   zabbix-agent:
     image: zabbix/zabbix-agent:alpine-latest
